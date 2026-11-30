@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Projeto de circuitos - Fumeirão</title>
+<style>
+  @page { size: A4; margin: 2.5cm 2.5cm 2.5cm 2.5cm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Liberation Sans", Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.55; color: #000; margin: 0; }
+  p { margin: 0 0 9pt; text-align: justify; }
+  h1 { font-size: 22pt; font-weight: bold; margin: 0 0 12pt; }
+  h1:not(:first-of-type) { margin-top: 22pt; }
+  h3 { font-size: 13pt; font-weight: bold; margin: 18pt 0 10pt; }
+  h4 { font-size: 10.5pt; font-weight: bold; margin: 14pt 0 6pt; }
+  h1, h3, h4 { break-after: avoid; page-break-after: avoid; }
+  .page-break { page-break-after: always; break-after: page; }
+  /* capa */
+  .capa { height: 24.5cm; position: relative; text-align: center; }
+  .capa .titulo { font-size: 26pt; padding-top: 6.2cm; margin: 0 0 14pt; }
+  .capa .projeto { font-size: 14pt; margin: 0; }
+  .capa .obs { font-size: 12pt; margin-top: 50pt; }
+  .capa .equipe { position: absolute; right: 0; bottom: 3.2cm; text-align: right; font-size: 14pt; line-height: 2.2; }
+  /* sumario */
+  .sumario h2 { font-size: 15pt; font-weight: bold; margin: 1.3cm 0 1.2cm 2.5cm; }
+  .sumario table { width: 100%; border: none; font-weight: bold; font-size: 10.5pt; }
+  .sumario td { border: none; padding: 1pt 0; }
+  .sumario td:last-child { text-align: right; }
+  /* tabelas */
+  table.t { border-collapse: collapse; margin: 6pt 0 12pt; font-size: 9.5pt; width: 100%; page-break-inside: avoid; }
+  table.t th, table.t td { border: 1px solid #000; padding: 3pt 6pt; text-align: left; vertical-align: top; line-height: 1.35; }
+  table.t th { background: #e8e8e8; font-weight: bold; }
+  table.tv { width: auto; }
+  table.tv th, table.tv td { text-align: center; min-width: 38pt; }
+  .eq { font-family: "Liberation Serif", "Times New Roman", serif; font-size: 12pt; margin: 4pt 0 4pt 1cm; text-align: left; }
+  .ov { text-decoration: overline; }
+  img.circ { display:block; width:100%; height:auto; border:1px solid #bbb; margin:6pt 0 4pt; page-break-inside:avoid; }
+  img.tall { width:auto; max-width:100%; max-height:20cm; margin-left:auto; margin-right:auto; }
+  .fig { page-break-inside: avoid; break-inside: avoid; }
+  .leg { text-align:center; font-size:9pt; margin-bottom:12pt; }
+  .img { border: 1px dashed #777; color: #555; text-align: center; padding: 34pt 10pt; margin: 6pt 0 12pt; font-size: 9.5pt; }
+  ul, ol { margin: 0 0 9pt; padding-left: 22pt; }
+  li { margin-bottom: 3pt; text-align: justify; }
+  code { font-family: "Liberation Mono", monospace; font-size: 9.5pt; }
+</style>
+</head>
+<body>
+
+<div class="capa">
+  <p class="titulo" style="text-align:center">Projeto de circuitos</p>
+  <p class="projeto" style="text-align:center">Projeto: Fumeirão</p>
+  <p class="obs" style="text-align:center">Circuito implementado no LogiSim 2.7.1</p>
+  <div class="equipe">Equipe:<br>Caio Henrique Brito Galdino<br>Jose Mayanderson Alves dos Santos<br>Caio Vitor Leite Gomes</div>
+</div>
+<div class="page-break"></div>
+
+<div class="sumario">
+  <h2>Sumário</h2>
+  <table>
+    <tr><td>1. Introdução</td><td>{P1}</td></tr>
+    <tr><td>2. Definição dos circuitos</td><td>{P2}</td></tr>
+    <tr><td>3. Circuito geral</td><td>{P3}</td></tr>
+    <tr><td>4. Descrição do funcionamento</td><td>{P4}</td></tr>
+    <tr><td>5. Considerações finais</td><td>{P5}</td></tr>
+  </table>
+</div>
+<div class="page-break"></div>
+
+<h1>1. Introdução</h1>
+<p>O Fumeirão é um painel digital que controla uma partida de futebol no estádio do ASA. Ele mostra o placar, o cronômetro de 90 minutos com prorrogação até 120, quem está com a bola, um tanque com o tempo de posse de cada time e uma barra com a % de posse, e controla as substituições dos dois times.</p>
+<p>O Time 1 (esquerda) é o ASA, mandante: titulares do Povo e reservas das Lendas. O Time 2 (direita) é o visitante, escolhido entre Amadores e Amadoras. Um gol só vale quando a bola está com um atacante e o botão laranja GOL é apertado.</p>
+<p>O circuito traz várias homenagens ao ASA de Arapiraca, conhecido como “Fantasma”:</p>
+<ul>
+  <li><b>Nome e estádio:</b> o projeto leva o nome do Fumeirão, apelido do estádio do ASA, e o desenho do estádio é o fundo do painel.</li>
+  <li><b>Gol do fantasma:</b> o ASA nunca perde. Se o jogo termina com o ASA empatando ou perdendo, um gol “fantasma” é somado ao ASA a cada pulso do relógio até ele passar à frente; só então a partida é encerrada.</li>
+  <li><b>Fantasminhas no telão:</b> o telão que mostra o placar ASA × CVD é decorado com fileiras de fantasminhas.</li>
+  <li><b>ASA sempre em casa:</b> o ASA é sempre o mandante (Time 1); só o visitante pode ser trocado.</li>
+  <li><b>Escalação do Povo:</b> os titulares do ASA são o “Povo” (Tutti, Maisena, Plínio, Didira, Marquinhos Mossoró, Júnior Viçosa, Eron e outros), com as “Lendas” no banco.</li>
+</ul>
+
+<h4>Entradas</h4>
+<table class="t">
+  <tr><th>Entrada</th><th>Tipo</th><th>Função</th></tr>
+  <tr><td>Jog 1–7 e Atacante 8–10 (E1–E10); Jog 1–8 e Atacante 9–10 (D1–D10)</td><td>Botões</td><td>Passar a bola para o jogador; só valem com o jogo em andamento</td></tr>
+  <tr><td>GOL (Time 1 e Time 2)</td><td>Botões laranja</td><td>Chutar a gol; só vale com a bola em E8–E10 ou D9–D10 e com o jogo em andamento</td></tr>
+  <tr><td>Run</td><td>Pino</td><td>Liga (1) ou pausa (0) o cronômetro; com Run = 0, passes e gols ficam bloqueados</td></tr>
+  <tr><td>Reset_Cronometro, reset_ASA, reset_Visitante</td><td>Botões</td><td>Zerar o cronômetro e o placar de cada time; com a partida encerrada, reset_ASA e reset_Visitante não têm efeito</td></tr>
+  <tr><td>VALIDAR_90_120_MIN, REINICIAR_DESEMPATE</td><td>Botões</td><td>Decidir prorrogação ou fim de jogo; desfazer a decisão (o que também remove os gols fantasmas)</td></tr>
+  <tr><td>MUX_T1 (1 bit)</td><td>Pino</td><td>Cor do Time 1: 0 preto, 1 ouro</td></tr>
+  <tr><td>MUX_ADV (1 bit)</td><td>Pino</td><td>Visitante: 0 Amadores (azul), 1 Amadoras (rosa)</td></tr>
+  <tr><td>EQUIPE (1 bit)</td><td>Pino</td><td>Time que faz a substituição: 0 ASA, 1 visitante</td></tr>
+  <tr><td>Teclados SAI (1–11), ENTRA (1–11) e BANCO (0–3); CONFIRMAR; RESET</td><td>Botões</td><td>Montar, confirmar e zerar as substituições (CONFIRMAR não vale com a partida encerrada)</td></tr>
+</table>
+
+<h4>Saídas</h4>
+<table class="t">
+  <tr><th>Saída</th><th>Tipo</th><th>Função</th></tr>
+  <tr><td>Placar ASA × CVD</td><td>4 displays no telão</td><td>Gols de cada time (00 a 99)</td></tr>
+  <tr><td>Cronômetro 000:00</td><td>5 displays</td><td>Tempo de jogo até 090:00 ou 120:00</td></tr>
+  <tr><td>AGUARDANDO_VALIDACAO, EMPATE_AGORA, PRORROGACAO, PARTIDA_ENCERRADA</td><td>LEDs</td><td>Estado da partida</td></tr>
+  <tr><td>LEDs dos 20 jogadores e LED do centro (M)</td><td>LEDs no campo</td><td>Quem está com a bola (o LED pisca); M acende com a bola no centro</td></tr>
+  <tr><td>Tanques de tempo (2 matrizes 24 × 6, uma por time) e barra % POSSE (15 matrizes)</td><td>Matrizes de LED</td><td>Tempo de posse de cada time (1 linha a cada 5 min) e % de posse</td></tr>
+  <tr><td>ASA / 5, ADV / 5, SAI, BANCO, ENTRA</td><td>7 displays</td><td>Substituições usadas e última troca</td></tr>
+  <tr><td>VISITANTE_AMADORES/AMADORAS, ADV_AMADORES/AMADORAS, ULT_ADV</td><td>LEDs</td><td>Visitante ativo e time da última troca</td></tr>
+</table>
+
+<h1>2. Definição dos circuitos</h1>
+<p>O projeto usa cinco tipos de circuito apresentados em aula e quatro circuitos projetados pela equipe.</p>
+
+<h3>Circuito 1: circuitos aritméticos</h3>
+<p>Foram utilizados o somador, o subtrator, o multiplicador, o divisor e o deslocador (shifter) da biblioteca Arithmetic do LogiSim. Um somador de 16 bits calcula a posse total (TE + TD). O multiplicador e um divisor calculam a % de posse do Time 1. Nos tanques, divisores por 300 contam as linhas (5 minutos cada), e deslocadores e subtratores transformam esse número em linhas acesas.</p>
+
+<h3>Circuito 2: multiplexador</h3>
+<p>Foram utilizados 14 multiplexadores 2:1. No circuito <code>Lógica</code>, quatro deles escolhem o contador e a vaga do visitante ativo (Amadores ou Amadoras). No <code>Jogadores_Circuito</code>, dois escolhem as cores dos times, dois limitam o tempo dos tanques a 120 minutos, dois evitam a divisão por zero no cálculo da % de posse e dois alternam a onda dos tanques. No <code>Principal</code>, dois acendem os LEDs de cor dos times.</p>
+
+<h3>Circuito 3: codificador</h3>
+<p>Foi utilizado o codificador decimal para binário (Priority Encoder) apresentado em aula. Três codificadores transformam os teclados SAI e ENTRA (1 a 11) e BANCO (0 a 3) em códigos de 4 bits, guardados nos registradores SEL_SAI, SEL_ENT e SEL_BAN.</p>
+
+<h3>Circuito 4: decodificador BCD</h3>
+<p>Foi utilizado o decodificador BCD apresentado em aula, por meio dos displays de 7 segmentos. Placar e cronômetro usam contadores de 0 a 9 (dezena de segundos de 0 a 5), um dígito por display. Para mostrar SAI e ENTRA em dois dígitos, divisores por 10 separam dezena e unidade.</p>
+
+<h3>Circuito 5: flip-flops e registradores</h3>
+<p>Foram utilizados os flip-flops apresentados em aula. Quatro flip-flops T: três alternam Run, a cor do Time 1 e a cor do Time 2 quando o circuito é testado sozinho, e um (FF_ONDA) gera o relógio da onda dos tanques. Registradores guardam a posse de bola (2 de 10 bits), a decisão do desempate (REG_PRORR e REG_ENC), o placar do ASA no momento da validação (SNAP_D e SNAP_U, usados para desfazer os gols fantasmas), o estado anterior do encerramento (ENC_PREV), a seleção dos teclados (SEL_SAI, SEL_ENT, SEL_BAN) e a última substituição (ULT_SAI, ULT_ENTRA, ULT_BANCO, ULT_EQUIPE).</p>
+
+<h3>Circuito 6: posse de bola e validador de gol</h3>
+<h4>Situação</h4>
+<p>Cada time tem 10 botões, um por jogador, que formam um barramento de 10 bits (BUS_BE e BUS_BD). Ao apertar qualquer botão, o sinal CLK carrega os dois registradores de posse ao mesmo tempo. Assim, só o time do botão apertado fica com a bola; o registrador do outro time recebe zero.</p>
+<p>O botão laranja GOL só vale se a bola estiver com um atacante: E8, E9 ou E10 no Time 1 e D9 ou D10 no Time 2. Um gol válido conta no placar e também gera CLK. Como nenhum botão de jogador está apertado nesse momento, os dois registradores recebem zero e a bola volta ao centro (LED M).</p>
+<p>Passes e gols só valem com o jogo em andamento. Um único sinal, HAB_JOGO, habilita o CLK da posse e os dois validadores de gol. Ele vale 0 com o cronômetro desligado (Run = 0), durante as pausas de 90 e 120 minutos (PAUSA_TEMPO), com a partida encerrada (ENC ou FIM) e enquanto um reset do desempate é aplicado (RST_ALL). Assim, o placar final não pode mais ser alterado e o gol do fantasma não é acionado de novo.</p>
+<h4>Tabela verdade</h4>
+<div class="fig">
+<table class="t tv">
+  <tr><th>HAB_JOGO</th><th>E8 + E9 + E10</th><th>B_GE</th><th>GOL_ESQ</th><th></th><th>D9 + D10</th><th>B_GD</th><th>GOL_V</th></tr>
+  <tr><td>0</td><td>x</td><td>x</td><td>0</td><td></td><td>x</td><td>x</td><td>0</td></tr>
+  <tr><td>1</td><td>0</td><td>x</td><td>0</td><td></td><td>0</td><td>x</td><td>0</td></tr>
+  <tr><td>1</td><td>1</td><td>0</td><td>0</td><td></td><td>1</td><td>0</td><td>0</td></tr>
+  <tr><td>1</td><td>1</td><td>1</td><td>1</td><td></td><td>1</td><td>1</td><td>1</td></tr>
+</table>
+</div>
+<div class="fig">
+<table class="t tv">
+  <tr><th>POSSE_ESQ</th><th>POSSE_DIR</th><th>M (bola no centro)</th></tr>
+  <tr><td>0</td><td>0</td><td>1</td></tr>
+  <tr><td>0</td><td>1</td><td>0</td></tr>
+  <tr><td>1</td><td>0</td><td>0</td></tr>
+</table>
+</div>
+<h4>Simplificação</h4>
+<p class="eq">HAB_JOGO = RUN · HAB_TEMPO &nbsp;&nbsp;&nbsp; HAB_TEMPO = <span class="ov">PAUSA_TEMPO + ENC_RST + FIM</span> &nbsp;&nbsp;&nbsp; ENC_RST = ENC + RST_ALL</p>
+<p class="eq">GOL_ESQ = (E8 + E9 + E10) · B_GE · HAB_JOGO &nbsp;&nbsp;&nbsp; GOL_V = (D9 + D10) · B_GD · HAB_JOGO</p>
+<p class="eq">CLK = [(BUS_BE &gt; 0) + (BUS_BD &gt; 0) + GOL_ESQ + GOL_V] · HAB_JOGO</p>
+<p class="eq">POSSE_ESQ = (BUS_E &gt; 0) &nbsp;&nbsp;&nbsp; POSSE_DIR = (BUS_D &gt; 0) &nbsp;&nbsp;&nbsp; M = <span class="ov">POSSE_ESQ + POSSE_DIR</span></p>
+<p class="eq">LED do jogador = COR ⊕ (POSSE · CLK_PISCA)</p>
+<h4>Representação do circuito</h4>
+<div class="fig"><img class="circ tall" src="img3/posse_gol.png" alt="Posse e validador de gol"><p class="leg">Figura 1 – Módulo 01 do <code>Jogadores_Circuito</code>: posse de bola, validador de gol e pisca-posse.</p></div>
+
+<h3>Circuito 7: detector de 90/120 minutos, prorrogação e “gol do fantasma”</h3>
+<h4>Situação</h4>
+<p>O cronômetro para sozinho em 090:00 e em 120:00 e acende AGUARDANDO_VALIDACAO. O operador aperta VALIDAR_90_120_MIN, que só tem efeito durante essa pausa (CLK_VAL = BTN_VAL · PAUSA_TEMPO). Aos 90 minutos, se o placar estiver empatado, REG_PRORR guarda PRORR = 1 e o jogo segue até 120:00. Se não houver empate aos 90, ou ao fim dos 120, REG_ENC guarda ENC = 1 (jogo encerrado).</p>
+<p>Com o jogo encerrado, entra o efeito “gol do fantasma”: enquanto o ASA não estiver vencendo, cada pulso do relógio soma um gol ao ASA. Quando o ASA passa à frente, FIM = 1 e acende PARTIDA_ENCERRADA. REINICIAR_DESEMPATE ou Reset_Cronometro zeram os dois registradores.</p>
+<p>Com a partida encerrada (ENC = 1), passes, gols, reset_ASA e reset_Visitante ficam bloqueados. Assim o placar final e o LED PARTIDA_ENCERRADA permanecem, e o gol do fantasma não volta a ser acionado. Para uma nova partida, Reset_Cronometro zera ENC e libera os resets do placar.</p>
+<p>No instante da validação, os registradores SNAP_D e SNAP_U guardam o placar do ASA, antes de qualquer gol fantasma. O registrador ENC_PREV acompanha ENC com um pulso de atraso. Quando REINICIAR_DESEMPATE desfaz o encerramento, ENC cai enquanto ENC_PREV ainda vale 1, e isso gera DESFAZ_FANT. Na fase baixa do relógio seguinte, os contadores do placar do ASA carregam SNAP_D e SNAP_U, e os gols fantasmas são removidos. Durante a carga, a contagem dos dois contadores fica desabilitada, porque no LogiSim Load e Count juntos fazem o contador decrementar. Reset_Cronometro zera ENC_PREV diretamente, então reiniciar a partida não restaura o placar.</p>
+<p>O bloqueio do cronômetro usa ENC_RST = ENC + RST_ALL no lugar de ENC. Assim, o reset chega ao bloqueio antes de ENC cair, e o cronômetro não escapa de 090:00 ou 120:00 ao apertar REINICIAR_DESEMPATE.</p>
+<p>Os comparadores de 4 bits geram T90 (CM = 0, DM = 9, UM = 0, DS = 0, US = 0) e T120 (CM = 1, DM = 2, UM = 0, DS = 0, US = 0). Comparando dezenas (D) e unidades (U) de gols, eles geram IGUAL (placar empatado) e ASA_GT_VIS (ASA vencendo).</p>
+<h4>Tabela verdade</h4>
+<div class="fig"><p>Valores guardados nos registradores ao validar:</p>
+<table class="t tv">
+  <tr><th>T90</th><th>T120</th><th>IGUAL</th><th>D (REG_PRORR)</th><th>D (REG_ENC)</th></tr>
+  <tr><td>0</td><td>0</td><td>x</td><td>0</td><td>0</td></tr>
+  <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+  <tr><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+  <tr><td>0</td><td>1</td><td>x</td><td>0</td><td>1</td></tr>
+</table></div>
+<div class="fig"><p>Saídas depois do encerramento:</p>
+<table class="t tv">
+  <tr><th>ENC</th><th>ASA_GT_VIS</th><th>Gol do fantasma</th><th>FIM</th></tr>
+  <tr><td>0</td><td>x</td><td>0</td><td>0</td></tr>
+  <tr><td>1</td><td>0</td><td>1 (a cada pulso)</td><td>0</td></tr>
+  <tr><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+</table></div>
+<h4>Simplificação</h4>
+<p class="eq">D<sub>PRORR</sub> = T90 · IGUAL &nbsp;&nbsp;&nbsp; D<sub>ENC</sub> = T90 · <span class="ov">IGUAL</span> + T120</p>
+<p class="eq">IGUAL = D_EQ · U_EQ &nbsp;&nbsp;&nbsp; ASA_GT_VIS = D_GT + D_EQ · U_GT</p>
+<p class="eq">PAUSA_TEMPO = T90 · <span class="ov">PRORR</span> · <span class="ov">ENC</span> + T120 · <span class="ov">ENC</span></p>
+<p class="eq">CLK_CRON = RUN · SYS_CLK · HAB_TEMPO &nbsp;&nbsp;&nbsp; HAB_TEMPO = <span class="ov">PAUSA_TEMPO + ENC_RST + FIM</span> &nbsp;&nbsp;&nbsp; ENC_RST = ENC + RST_ALL</p>
+<p class="eq">GOL_A = GOL_ESQ + ENC · <span class="ov">ASA_GT_VIS</span> · SYS_CLK &nbsp;&nbsp;&nbsp; FIM = ENC · ASA_GT_VIS</p>
+<p class="eq">RST_A = reset_ASA · <span class="ov">ENC</span> &nbsp;&nbsp;&nbsp; RST_V = reset_Visitante · <span class="ov">ENC</span></p>
+<p class="eq">DESFAZ_FANT = ENC_PREV · <span class="ov">ENC</span> &nbsp;&nbsp;&nbsp; CK_ASA = GOL_A + DESFAZ_FANT · <span class="ov">SYS_CLK</span> &nbsp;&nbsp;&nbsp; LD<sub>ASA</sub> = DESFAZ_FANT (carrega SNAP_D, SNAP_U)</p>
+<p class="eq">CT<sub>Uni_ASA</sub> = <span class="ov">DESFAZ_FANT</span> &nbsp;&nbsp;&nbsp; CT<sub>Dez_ASA</sub> = VAI_UM<sub>Uni</sub> · <span class="ov">DESFAZ_FANT</span></p>
+<h4>Representação do circuito</h4>
+<div class="fig"><img class="circ" src="img3/desempate.png" alt="Lógica de 90/120 min"><p class="leg">Figura 2 – Módulo 02 do <code>Jogadores_Circuito</code>: detecção de 90/120 min, desempate e gol do fantasma.</p></div>
+
+<h3>Circuito 8: validador de substituição</h3>
+<h4>Situação</h4>
+<p>Cada time pode fazer até 5 substituições. O operador escolhe o time em EQUIPE e digita SAI, ENTRA e BANCO nos teclados; os codificadores guardam a última tecla de cada teclado. Ao apertar CONFIRMAR, a troca só vale se SAI e ENTRA estiverem entre 1 e 11, se o banco for válido (0 a 3), se o time ainda tiver vaga e se a partida não estiver encerrada.</p>
+<p>SAI e ENTRA podem ter o mesmo número. O jogador que sai é um titular em campo, e o que entra vem de um banco (identificado por BANCO e ENTRA). Os dois têm origens diferentes e, portanto, são sempre jogadores diferentes. Por exemplo, o titular 5 (Audálio) pode ser substituído pelo reserva 5 (Elthon, Lendas). Por isso DIF_OK vale 1 fixo.</p>
+<p>Uma troca válida soma 1 ao contador do time (TOTAL_ASA, ou TOTAL_AMADORES/TOTAL_AMADORAS conforme MUX_ADV; todos param em 5) e grava SAI, ENTRA, BANCO e EQUIPE nos registradores ULT_*, que aparecem nos displays. Logo depois, LIMPA_SEL zera os registradores SEL_SAI, SEL_ENT e SEL_BAN. Assim, cada troca exige uma nova digitação, e apertar CONFIRMAR de novo não repete a troca. RESET zera os contadores, os registradores ULT_* e a seleção dos teclados.</p>
+<p>No <code>Principal</code>, o CONFIRMAR passa por uma porta E com FIM negado (CONFIRMAR_OK) antes de entrar no <code>Lógica</code>. Com a partida encerrada, as substituições são recusadas.</p>
+<h4>Tabela verdade</h4>
+<div class="fig">
+<table class="t tv">
+  <tr><th>CONFIRMAR_OK</th><th>DADOS_OK</th><th>EQUIPE</th><th>ASA_VAGA</th><th>AMADORES_VAGA</th><th>ASA_CONF</th><th>AMADORES_CONF</th><th>TROCA_VALIDA</th></tr>
+  <tr><td>0</td><td>x</td><td>x</td><td>x</td><td>x</td><td>0</td><td>0</td><td>0</td></tr>
+  <tr><td>1</td><td>0</td><td>x</td><td>x</td><td>x</td><td>0</td><td>0</td><td>0</td></tr>
+  <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>x</td><td>0</td><td>0</td><td>0</td></tr>
+  <tr><td>1</td><td>1</td><td>0</td><td>1</td><td>x</td><td>1</td><td>0</td><td>1</td></tr>
+  <tr><td>1</td><td>1</td><td>1</td><td>x</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+  <tr><td>1</td><td>1</td><td>1</td><td>x</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+</table></div>
+<h4>Simplificação</h4>
+<p class="eq">CONFIRMAR_OK = CONFIRMAR · <span class="ov">FIM</span> &nbsp;&nbsp;&nbsp; (no <code>Principal</code>)</p>
+<p class="eq">DADOS_OK = (SAI &gt; 0) · (SAI &lt; 12) · (ENTRA &gt; 0) · (ENTRA &lt; 12) · (BANCO &lt; 4) · DIF_OK &nbsp;&nbsp;&nbsp; (DIF_OK = 1)</p>
+<p class="eq">ASA_CONF = CONFIRMAR_OK · DADOS_OK · <span class="ov">EQUIPE</span> · (TOTAL_ASA &lt; 5)</p>
+<p class="eq">AMADORES_CONF = CONFIRMAR_OK · DADOS_OK · EQUIPE · (TOTAL_ADV &lt; 5)</p>
+<p class="eq">TROCA_VALIDA = ASA_CONF + AMADORES_CONF &nbsp;&nbsp;&nbsp; LIMPA_SEL = RESET + TROCA_VALIDA</p>
+<p>Cada termo entre parênteses vem de um comparador de magnitude de 4 bits. TOTAL_ADV é TOTAL_AMADORES ou TOTAL_AMADORAS, escolhido por MUX_ADV.</p>
+<h4>Representação do circuito</h4>
+<div class="fig"><img class="circ" src="img3/substituicao.png" alt="Validador de substituição"><p class="leg">Figura 3 – Motor de validação, contadores e multiplexador do adversário no circuito <code>Lógica</code>.</p></div>
+
+<h3>Circuito 9: porcentagem de posse, barra e tanques</h3>
+<h4>Situação</h4>
+<p>Enquanto um time está com a bola, seu contador de 16 bits (TE para o Time 1, TD para o Time 2) soma 1 a cada segundo do cronômetro. Com a bola no centro, os dois param. O circuito calcula a porcentagem de posse do Time 1, PCT_T1 = 100 · TE / (TE + TD). Antes de qualquer posse (TE + TD = 0), PCT_T1 vale 50, o que evita a divisão por zero.</p>
+<p>Seis comparadores dividem PCT_T1 em sete faixas, POS_1 (Time 2 domina) a POS_7 (Time 1 domina). Os sinais BLK_2 a BLK_7 acendem a barra de % POSSE até a faixa atual.</p>
+<p>Cada time também tem seu tanque, com 24 linhas: uma linha acende a cada 5 minutos (300 s) de posse daquele time. O tracinho fica em 18 linhas (90 min) e o topo em 24 (120 min); acima disso o tempo é limitado a 7200 s. A linha em andamento pisca entre acesa e apagada (a “onda”), e os dois tanques piscam em fases opostas.</p>
+<h4>Tabela verdade</h4>
+<div class="fig">
+<table class="t tv">
+  <tr><th>PCT_T1</th><th>BLK_2</th><th>BLK_3</th><th>BLK_4</th><th>BLK_5</th><th>BLK_6</th><th>BLK_7</th><th>Saída ativa</th></tr>
+  <tr><td>0–19%</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>POS_1</td></tr>
+  <tr><td>20–34%</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>POS_2</td></tr>
+  <tr><td>35–47%</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>POS_3</td></tr>
+  <tr><td>48–52%</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>POS_4 (centro)</td></tr>
+  <tr><td>53–65%</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>POS_5</td></tr>
+  <tr><td>66–80%</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>POS_6</td></tr>
+  <tr><td>81–100%</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>POS_7</td></tr>
+</table></div>
+<h4>Simplificação</h4>
+<p class="eq">PCT_T1 = ⌊100 · TE / (TE + TD)⌋ &nbsp;&nbsp; (PCT_T1 = 50 se TE + TD = 0)</p>
+<p class="eq">BLK_2 = (PCT &gt; 19) &nbsp; BLK_3 = (PCT &gt; 34) &nbsp; BLK_4 = (PCT &gt; 47) &nbsp; BLK_5 = (PCT &gt; 52) &nbsp; BLK_6 = (PCT &gt; 65) &nbsp; BLK_7 = (PCT &gt; 80)</p>
+<p class="eq">POS_1 = <span class="ov">BLK_2</span> &nbsp;&nbsp; POS_k = BLK_k · <span class="ov">BLK_k+1</span> (k = 2 a 6) &nbsp;&nbsp; POS_7 = BLK_7</p>
+<p class="eq">linhas do tanque = ⌊min(T, 7200) / 300⌋ &nbsp;&nbsp; linha da onda = ⌈min(T, 7200) / 300⌉</p>
+<h4>Representação do circuito</h4>
+<div class="fig"><img class="circ" src="img3/porcentagem.png" alt="Cálculo da % de posse e barra" style="width:80%;margin-left:auto;margin-right:auto"><p class="leg">Figura 4 – Módulo 03 do <code>Jogadores_Circuito</code>: tempos de posse, % de posse e faixas da barra.</p></div>
+<div class="fig"><img class="circ" src="img3/tanque.png" alt="Tanques por time" style="width:85%;margin-left:auto;margin-right:auto"><p class="leg">Figura 5 – Módulo 04 do <code>Jogadores_Circuito</code>: tanques independentes de cada time e onda.</p></div>
+
+<h1>3. Circuito geral</h1>
+<p>O circuito <code>Principal</code> reúne todos os controles e mostradores em uma tela e liga os subcircuitos por túneis (rótulos de fio). Telão e estádio ficam no centro, escalações e tanque à esquerda, e controles e lógica à direita. Toda a lógica fica em dois subcircuitos: <code>Jogadores_Circuito</code> (posse, gols, placar, cronômetro, desempate, tanque e barra) e <code>Lógica</code> (substituições).</p>
+<table class="t">
+  <tr><th>Área da tela</th><th>Entradas</th><th>O que mostra</th><th>Subcircuito</th></tr>
+  <tr><td>01 Telão</td><td>—</td><td>Placar ASA × CVD</td><td><code>Design_Telao</code></td></tr>
+  <tr><td>02 Estádio</td><td>—</td><td>LEDs dos 20 jogadores e do centro</td><td><code>Design_Campo</code></td></tr>
+  <tr><td>03 Escalações</td><td>—</td><td>Povo, Lendas, Amadores e Amadoras</td><td><code>Design_Escalacoes</code></td></tr>
+  <tr><td>04 Tanque e % posse</td><td>—</td><td>Tanques de cada time com onda e barra de % de posse</td><td><code>Design_Tanque_Posse</code></td></tr>
+  <tr><td>05 Jogadores</td><td>Botões E1–E10, D1–D10 e GOL</td><td>—</td><td><code>Jogadores_Circuito</code></td></tr>
+  <tr><td>06 Placar, cronômetro e desempate</td><td>Run, Reset_Cronometro, reset_ASA, reset_Visitante, VALIDAR_90_120_MIN, REINICIAR_DESEMPATE</td><td>Cronômetro e LEDs de estado</td><td><code>Jogadores_Circuito</code></td></tr>
+  <tr><td>07 Substituição</td><td>EQUIPE, MUX_ADV, teclados SAI, ENTRA e BANCO, CONFIRMAR, RESET</td><td>ASA/5, ADV/5, SAI, BANCO, ENTRA</td><td><code>Lógica</code></td></tr>
+  <tr><td>08 Seletor de cores</td><td>MUX_T1, MUX_ADV</td><td>Cor de cada time</td><td>Multiplexadores</td></tr>
+  <tr><td>09 Integração</td><td>—</td><td>Blocos dos dois subcircuitos e conversores para a barra</td><td><code>Jogadores_Circuito</code>, <code>Lógica</code></td></tr>
+</table>
+<p>O <code>Jogadores_Circuito</code> também tem botões próprios, ligados por portas OU às entradas externas, para testar o subcircuito sozinho. Ele usa dois relógios: Clock_Jogo (cronômetro) e CLK_PISCA (pisca do jogador com a bola). Para simular, é preciso ativar <i>Simulate → Ticks Enabled</i> no LogiSim.</p>
+<div class="fig"><img class="circ" src="img3/principal.png" alt="Circuito Principal"><p class="leg">Figura 6 – Circuito <code>Principal</code> completo.</p></div>
+
+<h1>4. Descrição do funcionamento</h1>
+<h4>Exemplo 1 – passe e gol</h4>
+<p>Com Run = 1 (jogo em andamento; com Run = 0, os passes e gols abaixo são ignorados):</p>
+<ol>
+  <li>Apertar Jog 1 (E1): o Time 1 fica com a bola e o LED de E1 pisca.</li>
+  <li>Apertar GOL do Time 1: o gol não vale, porque E1 não é atacante. O placar continua 00 × 00.</li>
+  <li>Apertar Atacante 9 (E9) e depois GOL: o placar vai para 01 × 00 e a bola volta ao centro (LED M acende).</li>
+  <li>No Time 2, Jog 8 (D8) + GOL não vale; Atacante 9 (D9) + GOL vale: 01 × 01.</li>
+</ol>
+
+<h4>Exemplo 2 – empate aos 90 minutos, prorrogação e gol do fantasma</h4>
+<ol>
+  <li>Com o placar em 01 × 01 e Run = 1, o cronômetro conta até 090:00 e para. Acendem AGUARDANDO_VALIDACAO e EMPATE_AGORA.</li>
+  <li>VALIDAR_90_120_MIN grava PRORR = 1: acende PRORROGACAO e o cronômetro segue até 120:00, onde para de novo.</li>
+  <li>A nova validação grava ENC = 1 e apaga PRORROGACAO. Como o ASA não está vencendo, o gol do fantasma soma um gol ao ASA: 02 × 01.</li>
+  <li>Agora ASA_GT_VIS = 1, então FIM = 1 e acende PARTIDA_ENCERRADA.</li>
+  <li>Durante as pausas de 090:00 e 120:00 e depois do encerramento, passes, gols e substituições não têm efeito. O placar 02 × 01 e o LED PARTIDA_ENCERRADA permanecem.</li>
+</ol>
+<p>Se o visitante vencesse por 00 × 02 aos 90 minutos, a validação gravaria ENC = 1 e o fantasma somaria gols ao ASA, um por pulso, até 03 × 02. Com o ASA vencendo por 02 × 01, FIM = 1 na hora.</p>
+<p>Se, depois do encerramento por 03 × 02, o operador apertar REINICIAR_DESEMPATE, a decisão é desfeita. O placar volta a 00 × 02 (o placar guardado em SNAP), o cronômetro continua parado em 090:00 e AGUARDANDO_VALIDACAO acende de novo. Uma nova validação aplica o gol do fantasma outra vez.</p>
+
+<h4>Exemplo 3 – substituição do ASA</h4>
+<p>Entradas: EQUIPE = 0 (ASA), SAI = 9, ENTRA = 10, BANCO = 0 (Lendas) e CONFIRMAR.</p>
+<table class="t">
+  <tr><th>Condição</th><th>Valor</th><th>Resultado</th></tr>
+  <tr><td>SAI entre 1 e 11</td><td>9</td><td>sim</td></tr>
+  <tr><td>ENTRA entre 1 e 11</td><td>10</td><td>sim</td></tr>
+  <tr><td>Banco válido</td><td>0 (Lendas)</td><td>sim</td></tr>
+  <tr><td>ASA tem vaga</td><td>0 de 5 usadas</td><td>sim</td></tr>
+  <tr><td>Partida não encerrada</td><td>FIM = 0</td><td>sim</td></tr>
+</table>
+<p>TROCA_VALIDA = 1: sai Júnior Viçosa (9) e entra Rômulo (10, Lendas). Os displays mostram SAI 09, BANCO 0 e ENTRA 10, e ASA / 5 passa para 1. A seleção dos teclados é zerada, então apertar CONFIRMAR de novo não repete a troca.</p>
+<p>A mesma numeração também é aceita. Com SAI = 5, ENTRA = 5 e BANCO = 0, sai Audálio (titular 5) e entra Elthon (reserva 5, Lendas). Depois de 5 trocas do ASA, ou com a partida encerrada, novas trocas são recusadas.</p>
+
+<h4>Exemplo 4 – % de posse, barra e tanques</h4>
+<p>Com Run = 1 e a bola no centro, os contadores ficam parados e a barra fica no centro (PCT_T1 = 50, POS_4). Depois:</p>
+<table class="t">
+  <tr><th>Situação</th><th>TE</th><th>TD</th><th>PCT_T1</th><th>Barra</th></tr>
+  <tr><td>Time 1 com a bola por 60 s</td><td>60</td><td>0</td><td>100%</td><td>POS_7</td></tr>
+  <tr><td>Bola passa ao Time 2: +15 s</td><td>60</td><td>15</td><td>80%</td><td>POS_6</td></tr>
+  <tr><td>+40 s</td><td>60</td><td>40</td><td>60%</td><td>POS_5</td></tr>
+  <tr><td>+60 s</td><td>60</td><td>60</td><td>50%</td><td>POS_4</td></tr>
+  <tr><td>+70 s</td><td>60</td><td>70</td><td>46%</td><td>POS_3</td></tr>
+  <tr><td>+120 s</td><td>60</td><td>120</td><td>33%</td><td>POS_2</td></tr>
+  <tr><td>+300 s</td><td>60</td><td>300</td><td>16%</td><td>POS_1</td></tr>
+</table>
+<p>No tanque, com só o Time 1 com a bola, a coluna do Time 1 tem 1 linha acesa aos 005:00, 9 aos 045:00, 18 aos 090:00 (tracinho) e 24 aos 120:00 (topo). Entre esses momentos, a linha seguinte pisca. A coluna do Time 2 continua vazia.</p>
+
+<h1>5. Considerações finais</h1>
+<p>O projeto reuniu em um único painel os circuitos combinacionais (somador, subtrator, multiplexadores, codificadores, comparadores e decodificadores para displays) e os sequenciais (flip-flops, registradores e contadores). A divisão em dois subcircuitos de lógica, ligados ao painel por túneis, separa o que é desenho do que é lógica e permite testar cada parte sozinha.</p>
+
+</body>
+</html>
